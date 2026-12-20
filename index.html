@@ -1,30 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xiaosheng - Quantitative Research &amp; Software Development</title>
-<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:64px 24px;line-height:1.75;color:#1f2328}h1{font-size:2.8rem;margin:0 0 8px}h2{margin-top:40px;border-bottom:1px solid #d8dee4;padding-bottom:6px}.tagline{font-size:1.15rem;color:#59636e}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}li{margin:6px 0}footer{margin-top:56px;color:#59636e;font-size:.9rem}</style>
+<title>小升 · Xiaosheng — 量化研究与软件开发</title>
+<meta name="description" content="小升的个人网站：量化研究、自动化工具与云端实验。">
+<style>
+:root{--bg:#0b1020;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#eef1f8;--muted:#a7b0c4;--accent:#7dd3fc;--accent2:#c4b5fd}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:radial-gradient(900px 500px at 15% -10%,#1d3a6e 0,transparent 60%),radial-gradient(800px 500px at 90% 0,#3b2a6e 0,transparent 55%),var(--bg);line-height:1.75}
+.wrap{max-width:880px;margin:0 auto;padding:72px 24px 56px}
+.badge{display:inline-block;padding:4px 14px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:.85rem;letter-spacing:.08em}
+h1{font-size:3.2rem;margin:18px 0 6px;line-height:1.15}
+h1 .en{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{font-size:1.2rem;color:var(--muted);margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:28px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;backdrop-filter:blur(6px)}
+.card h3{margin:0 0 8px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+h2{font-size:1.4rem;margin:44px 0 14px}
+ul{padding-left:1.2em;color:var(--muted)}
+li{margin:8px 0}
+li strong{color:var(--text)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.btn{display:inline-block;margin-top:8px;padding:10px 22px;border-radius:999px;background:linear-gradient(90deg,#0284c7,#7c3aed);color:#fff;font-weight:600}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
 </head>
 <body>
-<h1>Xiaosheng</h1>
-<p class="tagline">Quantitative research and software development.</p>
-<h2>About</h2>
-<p>Welcome to my personal website. I work on quantitative research and software development, and I use this site to share my projects, technical notes and experiments with data, automation and developer tools.</p>
-<h2>What I Do</h2>
+<div class="wrap">
+<span class="badge">XIAOSHENG · 个人网站</span>
+<h1>小升 <span class="en">Xiaosheng</span></h1>
+<p class="tagline">量化研究 · 软件开发 · 自动化与云端实验</p>
+
+<p>你好，我是小升。我喜欢把想法做成能跑起来的系统：用数据验证策略，用脚本消灭重复劳动，用云端机器让实验昼夜不停。这个网站记录我的项目、技术笔记和正在折腾的东西。</p>
+
+<div class="grid">
+<div class="card"><h3>📈 量化研究</h3><p>A股市场数据研究与回测框架，关注策略的结构、成本与样本外表现，而不是一时的运气。</p></div>
+<div class="card"><h3>🛠️ 软件开发</h3><p>Python 脚本与小工具，自动化数据采集、处理与日常工作流。</p></div>
+<div class="card"><h3>☁️ 云端实验</h3><p>在多台云服务器上部署监控、定时任务与数据节点，探索低成本的个人基础设施。</p></div>
+</div>
+
+<h2>正在做的事</h2>
 <ul>
-<li><strong>Quantitative research:</strong> exploring market data, building backtesting workflows and documenting research findings.</li>
-<li><strong>Software development:</strong> writing scripts and small tools that automate repetitive research and data-processing tasks.</li>
-<li><strong>Technical notes:</strong> recording what I learn about programming, data analysis and system design.</li>
+<li><strong>量化策略研究系统</strong> — 多路并行搜索与严格的样本外验证，达标才算数。</li>
+<li><strong>个人云电脑系统</strong> — 免费云资源、签到续期自动化与统一状态面板。</li>
+<li><strong>这个网站</strong> — 纯手写 HTML，托管在 GitHub Pages，域名 xiaosheng.is-a.dev。</li>
 </ul>
-<h2>Projects</h2>
-<ul>
-<li>Quant research notes and utilities for data collection and analysis.</li>
-<li>Automation scripts for everyday development workflows.</li>
-<li>This website, built with plain HTML and hosted on GitHub Pages.</li>
-</ul>
-<h2>Contact</h2>
-<p>You can find my code and follow my work on <a href="https://github.com/kiyoubin">GitHub (@kiyoubin)</a>.</p>
-<footer>Built and maintained by Xiaosheng. Hosted on GitHub Pages.</footer>
+
+<h2>联系我</h2>
+<p>代码和项目都在 GitHub，欢迎来看看。</p>
+<a class="btn" href="https://github.com/kiyoubin">GitHub @kiyoubin</a>
+
+<footer>© Xiaosheng · Built with plain HTML · Hosted on GitHub Pages</footer>
+</div>
 </body>
 </html>
