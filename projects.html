@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目 · 小升 Xiaosheng</title><style>
+:root{--bg:#070b16;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.11);--text:#eef1f8;--muted:#9aa7bf;--accent:#38bdf8;--accent2:#a78bfa;--green:#34d399}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);line-height:1.75;background:radial-gradient(1000px 520px at 12% -10%,#173a6e 0,transparent 60%),radial-gradient(900px 520px at 92% -5%,#37256b 0,transparent 55%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.wrap{position:relative;max-width:920px;margin:0 auto;padding:64px 24px 56px}
+.hero{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.avatar{width:158px;height:158px;border-radius:50%;object-fit:cover;border:3px solid rgba(56,189,248,.6);box-shadow:0 16px 48px rgba(2,132,199,.4)}
+.badge{display:inline-block;padding:4px 14px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:.85rem;letter-spacing:.1em}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 10px var(--green)}
+h1{font-size:3.1rem;margin:14px 0 6px;line-height:1.12}
+h1 .en{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{font-size:1.18rem;color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:38px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.stat b{display:block;font-size:1.7rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:24px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.5)}
+.card h3{margin:0 0 8px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+h2{font-size:1.4rem;margin:46px 0 14px}
+h2::before{content:"▸ ";color:var(--accent)}
+ul{padding-left:1.2em;color:var(--muted)}
+li{margin:10px 0}
+li strong{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{padding:5px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.9rem;background:rgba(255,255,255,.04)}
+.term{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;color:#a5f3c8;overflow-x:auto;white-space:pre}
+.term .c{color:#64748b}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style><style>
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+nav a{padding:7px 18px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.92rem}
+nav a.on{color:#fff;background:linear-gradient(90deg,#0284c7,#7c3aed);border-color:transparent}
+nav a:hover{text-decoration:none;border-color:rgba(56,189,248,.6);color:var(--text)}
+.tl{border-left:2px solid rgba(56,189,248,.35);padding-left:22px;margin:20px 0}
+.tl div{margin:0 0 22px;position:relative}
+.tl div::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.tl b{color:var(--accent)}
+.arch{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.box{flex:1;min-width:140px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 10px}
+.box b{display:block;font-size:1rem}
+.box span{color:var(--muted);font-size:.85rem}
+.arrow{color:var(--accent);font-size:1.2rem}
+</style></head>
+<body><div class="wrap"><nav><a href="index.html" class="">首页</a><a href="projects.html" class="on">项目</a><a href="architecture.html" class="">架构</a><a href="notes.html" class="">技术笔记</a></nav>
+<h1 style="font-size:2.2rem">代表<span class="en">项目</span></h1>
+<p class="tagline">从架构设计到量产落地的系统级工程</p>
+<div class="tl">
+<div><b>软件定义出行 SDV 平台</b><p style="color:var(--muted)">中央计算 HPC + 区域控制器 Zonal 架构，整合传统分布式 ECU；区域控制器就近汇聚传感器与执行器，经车载以太网骨干与中央平台协同，线束复杂度与整车成本同步下降。</p></div>
+<div><b>智能座舱 SOA 服务化平台</b><p style="color:var(--muted)">座舱功能拆解为标准化服务接口，SOME/IP 服务发现与订阅机制支撑功能独立开发、独立 OTA 与灰度发布，告别整包镜像升级。</p></div>
+<div><b>整车 OTA 全生命周期系统</b><p style="color:var(--muted)">双 Bank A/B 分区、差分升级、安全启动链与原子回滚，覆盖座舱、智驾、车身多域控制器，升级失败自动恢复。</p></div>
+<div><b>车载以太网 TSN 骨干网</b><p style="color:var(--muted)">时间敏感网络保障感知数据确定性低延迟传输，CAN FD / LIN 作为区域内补充总线，冗余路径保障关键功能可用性。</p></div>
+<div><b>功能安全与网络安全融合</b><p style="color:var(--muted)">ISO 26262 ASIL 等级分解与 ISO/SAE 21434 并行设计，安全网关、入侵检测与 HSM 密钥管理前置到架构层。</p></div>
+</div>
+<footer>© Xiaosheng · xiaosheng.is-a.dev</footer></div></body></html>
