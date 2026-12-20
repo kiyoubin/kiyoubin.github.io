@@ -3,57 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小升 · Xiaosheng — 量化研究与软件开发</title>
-<meta name="description" content="小升的个人网站：量化研究、自动化工具与云端实验。">
+<title>小升 · Xiaosheng — 移动出行架构师</title>
+<meta name="description" content="移动出行架构师小升的个人网站：系统架构、量化研究平台与云端自动化。">
 <style>
-:root{--bg:#0b1020;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#eef1f8;--muted:#a7b0c4;--accent:#7dd3fc;--accent2:#c4b5fd}
+:root{--bg:#070b16;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.11);--text:#eef1f8;--muted:#9aa7bf;--accent:#38bdf8;--accent2:#a78bfa;--green:#34d399}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:radial-gradient(900px 500px at 15% -10%,#1d3a6e 0,transparent 60%),radial-gradient(800px 500px at 90% 0,#3b2a6e 0,transparent 55%),var(--bg);line-height:1.75}
-.wrap{max-width:880px;margin:0 auto;padding:72px 24px 56px}
-.badge{display:inline-block;padding:4px 14px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:.85rem;letter-spacing:.08em}
-h1{font-size:3.2rem;margin:18px 0 6px;line-height:1.15}
+body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);line-height:1.75;background:radial-gradient(1000px 520px at 12% -10%,#173a6e 0,transparent 60%),radial-gradient(900px 520px at 92% -5%,#37256b 0,transparent 55%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.wrap{position:relative;max-width:920px;margin:0 auto;padding:64px 24px 56px}
+.hero{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.avatar{width:158px;height:158px;border-radius:50%;object-fit:cover;border:3px solid rgba(56,189,248,.6);box-shadow:0 16px 48px rgba(2,132,199,.4)}
+.badge{display:inline-block;padding:4px 14px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:.85rem;letter-spacing:.1em}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 10px var(--green)}
+h1{font-size:3.1rem;margin:14px 0 6px;line-height:1.12}
 h1 .en{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.tagline{font-size:1.2rem;color:var(--muted);margin:0 0 36px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:28px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;backdrop-filter:blur(6px)}
+.tagline{font-size:1.18rem;color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:38px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.stat b{display:block;font-size:1.7rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:24px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.5)}
 .card h3{margin:0 0 8px;font-size:1.05rem}
 .card p{margin:0;color:var(--muted);font-size:.95rem}
-h2{font-size:1.4rem;margin:44px 0 14px}
+h2{font-size:1.4rem;margin:46px 0 14px}
+h2::before{content:"▸ ";color:var(--accent)}
 ul{padding-left:1.2em;color:var(--muted)}
-li{margin:8px 0}
+li{margin:10px 0}
 li strong{color:var(--text)}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.btn{display:inline-block;margin-top:8px;padding:10px 22px;border-radius:999px;background:linear-gradient(90deg,#0284c7,#7c3aed);color:#fff;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{padding:5px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.9rem;background:rgba(255,255,255,.04)}
+.term{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;color:#a5f3c8;overflow-x:auto;white-space:pre}
+.term .c{color:#64748b}
 footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 </style>
 </head>
 <body>
 <div class="wrap">
-<span class="badge">XIAOSHENG · 个人网站</span>
+<div class="hero">
+<img class="avatar" src="avatar.jpg" alt="小升的卡通头像">
+<div>
+<span class="badge"><span class="dot"></span>SYSTEM ONLINE · XIAOSHENG</span>
 <h1>小升 <span class="en">Xiaosheng</span></h1>
-<p class="tagline">量化研究 · 软件开发 · 自动化与云端实验</p>
-
-<p>你好，我是小升。我喜欢把想法做成能跑起来的系统：用数据验证策略，用脚本消灭重复劳动，用云端机器让实验昼夜不停。这个网站记录我的项目、技术笔记和正在折腾的东西。</p>
-
-<div class="grid">
-<div class="card"><h3>📈 量化研究</h3><p>A股市场数据研究与回测框架，关注策略的结构、成本与样本外表现，而不是一时的运气。</p></div>
-<div class="card"><h3>🛠️ 软件开发</h3><p>Python 脚本与小工具，自动化数据采集、处理与日常工作流。</p></div>
-<div class="card"><h3>☁️ 云端实验</h3><p>在多台云服务器上部署监控、定时任务与数据节点，探索低成本的个人基础设施。</p></div>
+<p class="tagline">移动出行架构师<br>软件定义出行 SDV / 中央计算与区域架构 / 智能座舱平台</p>
+</div>
 </div>
 
-<h2>正在做的事</h2>
+<div class="stats">
+<div class="stat"><b>中央计算 HPC</b><span>高性能计算平台架构</span></div>
+<div class="stat"><b>区域架构 Zonal</b><span>区域控制器整合 ECU</span></div>
+<div class="stat"><b>TSN 以太网骨干</b><span>确定性低延迟通信</span></div>
+<div class="stat"><b>ASIL-D</b><span>功能安全最高等级思维</span></div>
+</div>
+
+<p style="margin-top:30px">你好，我是小升，一名移动出行架构师。我专注于软件定义出行（SDV）的系统架构：以中央高性能计算平台（HPC）与区域控制器（Zonal Controller）重构传统分布式 ECU 架构，通过面向服务的软件架构（SOA）与整车 OTA，让出行终端从交付即定型，变为交付后持续进化。</p>
+
+<h2>核心领域</h2>
+<div class="grid">
+<div class="card"><h3>🚀 中央计算与区域架构</h3><p>HPC + Zonal 区域控制器整合传统 ECU，缩短线束、降低复杂度，支撑功能持续扩展。</p></div>
+<div class="card"><h3>🖥️ 智能座舱平台</h3><p>座舱域 SOA 服务化重构、Hypervisor 虚拟化与多屏交互，软件按服务粒度独立迭代。</p></div>
+<div class="card"><h3>📡 车云协同与 OTA</h3><p>双分区 A/B 原子升级、差分包与安全回滚，整车软件全生命周期管理。</p></div>
+</div>
+
+<h2>代表项目</h2>
 <ul>
-<li><strong>量化策略研究系统</strong> — 多路并行搜索与严格的样本外验证，达标才算数。</li>
-<li><strong>个人云电脑系统</strong> — 免费云资源、签到续期自动化与统一状态面板。</li>
-<li><strong>这个网站</strong> — 纯手写 HTML，托管在 GitHub Pages，域名 xiaosheng.is-a.dev。</li>
+<li><strong>软件定义出行 SDV 平台架构</strong> — 主导中央计算 + 区域架构的整车电子电气架构设计，区域控制器就近汇聚传感器与执行器，经车载以太网骨干与中央 HPC 协同。</li>
+<li><strong>智能座舱 SOA 服务化重构</strong> — 将座舱功能拆解为标准化服务接口，基于 SOME/IP 服务发现与订阅，功能可独立开发、独立 OTA、灰度发布。</li>
+<li><strong>整车 OTA 全生命周期系统</strong> — 双 Bank A/B 分区、差分升级、安全启动链与原子回滚，覆盖座舱、智驾、车身多域控制器。</li>
+<li><strong>车载以太网 TSN 骨干网</strong> — 时间敏感网络保障智驾感知数据确定性低延迟传输，CAN FD / LIN 作为区域内补充总线。</li>
+<li><strong>功能安全与信息安全融合设计</strong> — ISO 26262 ASIL 等级分解与 ISO/SAE 21434 网络安全并行，安全网关与入侵检测前置。</li>
 </ul>
 
-<h2>联系我</h2>
-<p>代码和项目都在 GitHub，欢迎来看看。</p>
-<a class="btn" href="https://github.com/kiyoubin">GitHub @kiyoubin</a>
+<h2>技术栈</h2>
+<div class="chips">
+<span class="chip">SDV 软件定义出行</span><span class="chip">中央计算 HPC</span><span class="chip">Zonal 区域架构</span><span class="chip">SOA / SOME/IP</span><span class="chip">车载以太网 TSN</span><span class="chip">AUTOSAR Adaptive</span><span class="chip">QNX / Hypervisor</span><span class="chip">ISO 26262 ASIL-D</span><span class="chip">ISO/SAE 21434</span><span class="chip">OTA 双分区升级</span>
+</div>
 
-<footer>© Xiaosheng · Built with plain HTML · Hosted on GitHub Pages</footer>
+<h2>工作方式</h2>
+<div class="term"><span class="c"># 我的工程原则</span>
+$ architect --ee-platform      <span class="c"># 先定架构，再谈功能</span>
+$ validate --hil --vehicle     <span class="c"># 台架验证完再上车</span>
+$ ota --safe-rollback          <span class="c"># 升级可以失败，车辆不能趴窝</span>
+<span class="c">✓ all systems nominal</span></div>
+
+<footer>© Xiaosheng · xiaosheng.is-a.dev · Designed &amp; built by Xiaosheng</footer>
 </div>
 </body>
 </html>
