@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>功能安全与信息安全的交汇 · 技术笔记 · 小升 Xiaosheng</title><style>
+:root{--bg:#070b16;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.11);--text:#eef1f8;--muted:#9aa7bf;--accent:#38bdf8;--accent2:#a78bfa}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);line-height:1.85;background:radial-gradient(1000px 520px at 12% -10%,#173a6e 0,transparent 60%),radial-gradient(900px 520px at 92% -5%,#37256b 0,transparent 55%),var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:56px 24px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}nav a{padding:7px 18px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.92rem;text-decoration:none}nav a.on{color:#fff;background:linear-gradient(90deg,#0284c7,#7c3aed)}
+h1{font-size:2.4rem;line-height:1.25}h2{margin:42px 0 12px}h2::before{content:"▸ ";color:var(--accent)}p,li{color:var(--muted)}strong{color:var(--text)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid var(--line);padding:10px 14px;text-align:left}th{color:var(--accent)}td{color:var(--muted)}
+.term{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-family:ui-monospace,monospace;font-size:.88rem;color:#a5f3c8;overflow-x:auto;white-space:pre}
+.back{color:var(--accent);text-decoration:none}footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style></head>
+<body><div class="wrap"><nav><a href="../index.html">首页</a><a href="../projects.html">项目</a><a href="../architecture.html">架构</a><a href="../notes.html" class="on">技术笔记</a><a href="https://github.com/kiyoubin" target="_blank" rel="noopener">GitHub</a></nav>
+<p><a class="back" href="../notes.html">← 返回技术笔记</a></p>
+<h1>功能安全与信息安全的交汇</h1>
+<p style="color:var(--muted);font-size:.9rem;margin:6px 0 28px">2026-12-21 · 技术笔记</p><p>ISO 26262 × ISO/SAE 21434</p>
+<h2>背景</h2><p>智能化让车辆同时面对两类风险：功能安全管的是系统失效会不会伤人，信息安全管的是外部攻击会不会得手。过去两套体系分开做，到了中央计算与车云协同时代，攻击面与失效模式在同一架构里交汇，分开设计必然留缝。</p>
+<h2>核心问题</h2><p>核心问题是<strong>安全机制互相干扰</strong>：加密与签名增加时延，可能挤占实时环路预算；功能安全的冗余设计若共用同一软件栈，信息安全漏洞会同时击穿两条冗余通道。ASIL 分解的独立性要求，与网络安全的纵深防御必须一起论证。</p>
+<h2>架构与方法</h2><p>融合设计方法：危害分析（HARA）与威胁分析（TARA）联合建模，同一场景双视角评估；安全网关前置做入侵检测与流量白名单，关键控制环路走 TSN 确定性通道并预留加密时延预算；冗余通道采用异构实现保证独立性，密钥与证书全生命周期管理纳入 OTA 体系。</p>
+<div class="term">HARA+TARA联合建模 → 安全网关/入侵检测 → TSN确定性通道 → 异构冗余 → 密钥生命周期管理</div>
+<h2>关键指标</h2><table><tr><th>维度</th><th>设计目标</th></tr><tr><td>标准</td><td>ISO 26262 ASIL分解 + 21434纵深防御</td></tr><tr><td>时延</td><td>加密预算计入实时环路设计</td></tr><tr><td>独立性</td><td>冗余异构，单点漏洞不共模失效</td></tr><tr><td>运维</td><td>入侵检测+OTA补丁闭环</td></tr></table>
+<h2>结论</h2><div class="card"><p>功能安全与信息安全不是两张证书，而是同一架构的两个面：一起设计，才守得住智能汽车的底线。</p></div>
+<p><a class="back" href="../notes.html">← 返回技术笔记</a></p>
+<footer>© Xiaosheng · xiaosheng.is-a.dev · 架构思考与工程实践笔记</footer></div></body></html>

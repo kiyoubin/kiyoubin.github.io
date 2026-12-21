@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>座舱中间件解耦之路 · 技术笔记 · 小升 Xiaosheng</title><style>
+:root{--bg:#070b16;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.11);--text:#eef1f8;--muted:#9aa7bf;--accent:#38bdf8;--accent2:#a78bfa}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);line-height:1.85;background:radial-gradient(1000px 520px at 12% -10%,#173a6e 0,transparent 60%),radial-gradient(900px 520px at 92% -5%,#37256b 0,transparent 55%),var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:56px 24px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}nav a{padding:7px 18px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.92rem;text-decoration:none}nav a.on{color:#fff;background:linear-gradient(90deg,#0284c7,#7c3aed)}
+h1{font-size:2.4rem;line-height:1.25}h2{margin:42px 0 12px}h2::before{content:"▸ ";color:var(--accent)}p,li{color:var(--muted)}strong{color:var(--text)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid var(--line);padding:10px 14px;text-align:left}th{color:var(--accent)}td{color:var(--muted)}
+.term{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-family:ui-monospace,monospace;font-size:.88rem;color:#a5f3c8;overflow-x:auto;white-space:pre}
+.back{color:var(--accent);text-decoration:none}footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style></head>
+<body><div class="wrap"><nav><a href="../index.html">首页</a><a href="../projects.html">项目</a><a href="../architecture.html">架构</a><a href="../notes.html" class="on">技术笔记</a><a href="https://github.com/kiyoubin" target="_blank" rel="noopener">GitHub</a></nav>
+<p><a class="back" href="../notes.html">← 返回技术笔记</a></p>
+<h1>座舱中间件解耦之路</h1>
+<p style="color:var(--muted);font-size:.9rem;margin:6px 0 28px">2026-12-21 · 技术笔记</p><p>SOA · 智能座舱平台</p>
+<h2>背景</h2><p>传统座舱是功能堆砌：导航、媒体、空调、座椅各写一套，界面与底层信号强耦合。换一块屏幕、加一个应用，就要动整套软件，供应商之间接口靠文档对齐，集成周期以月计。座舱体验迭代速度被底层硬件牢牢锁死。</p>
+<h2>核心问题</h2><p>核心问题是<strong>应用与车辆信号的耦合</strong>：应用直接读写 CAN 信号，信号定义一变，全车应用跟着改。中间件的使命是把车辆能力抽象成标准化服务，应用只依赖服务接口，不感知信号来源与硬件差异。</p>
+<h2>架构与方法</h2><p>基于 SOA 服务化重构：车身、空调、座椅、灯光等能力封装为服务，通过 SOME/IP 服务发现与订阅对外提供；Hypervisor 虚拟化隔离仪表与娱乐域，多屏交互共享同一服务层。服务可独立开发、独立 OTA、灰度发布，第三方应用在权限沙箱内调用车辆能力。</p>
+<div class="term">车辆信号 → 服务抽象层（SOME/IP） → 服务发现/订阅 → 座舱应用（多屏·沙箱）</div>
+<h2>关键指标</h2><table><tr><th>维度</th><th>设计目标</th></tr><tr><td>接口</td><td>标准化服务接口，信号变更不扩散</td></tr><tr><td>迭代</td><td>应用独立OTA，灰度发布</td></tr><tr><td>隔离</td><td>Hypervisor域隔离，仪表安全优先</td></tr><tr><td>生态</td><td>第三方应用沙箱接入车辆能力</td></tr></table>
+<h2>结论</h2><div class="card"><p>座舱正在从功能集合变成开放计算平台：中间件解耦的深度，决定了座舱体验迭代的速度上限。</p></div>
+<p><a class="back" href="../notes.html">← 返回技术笔记</a></p>
+<footer>© Xiaosheng · xiaosheng.is-a.dev · 架构思考与工程实践笔记</footer></div></body></html>

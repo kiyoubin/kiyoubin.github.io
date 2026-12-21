@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么区域架构是必然 · 技术笔记 · 小升 Xiaosheng</title><style>
+:root{--bg:#070b16;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.11);--text:#eef1f8;--muted:#9aa7bf;--accent:#38bdf8;--accent2:#a78bfa}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);line-height:1.85;background:radial-gradient(1000px 520px at 12% -10%,#173a6e 0,transparent 60%),radial-gradient(900px 520px at 92% -5%,#37256b 0,transparent 55%),var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:56px 24px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}nav a{padding:7px 18px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.92rem;text-decoration:none}nav a.on{color:#fff;background:linear-gradient(90deg,#0284c7,#7c3aed)}
+h1{font-size:2.4rem;line-height:1.25}h2{margin:42px 0 12px}h2::before{content:"▸ ";color:var(--accent)}p,li{color:var(--muted)}strong{color:var(--text)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid var(--line);padding:10px 14px;text-align:left}th{color:var(--accent)}td{color:var(--muted)}
+.term{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-family:ui-monospace,monospace;font-size:.88rem;color:#a5f3c8;overflow-x:auto;white-space:pre}
+.back{color:var(--accent);text-decoration:none}footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style></head>
+<body><div class="wrap"><nav><a href="../index.html">首页</a><a href="../projects.html">项目</a><a href="../architecture.html">架构</a><a href="../notes.html" class="on">技术笔记</a><a href="https://github.com/kiyoubin" target="_blank" rel="noopener">GitHub</a></nav>
+<p><a class="back" href="../notes.html">← 返回技术笔记</a></p>
+<h1>为什么区域架构是必然</h1>
+<p style="color:var(--muted);font-size:.9rem;margin:6px 0 28px">2026-12-21 · 技术笔记</p><p>Zonal Architecture · 电子电气架构演进</p>
+<h2>背景</h2><p>分布式 ECU 时代，一台车上百个控制器各自为政：每个功能一个盒子、一条线束、一套软件。功能每增加一项，ECU 数量、线束重量、集成验证成本同步膨胀。线束已经成为整车最重、最贵的零部件之一，而软件变更要跨几十个供应商协同，OTA 覆盖率始终上不去。</p>
+<h2>核心问题</h2><p>核心矛盾是<strong>功能增长与物理复杂度增长的耦合</strong>：传感器与执行器在物理上分散在车身各处，但计算逻辑却被绑死在就近的 ECU 里。任何跨域功能（比如迎宾灯光 + 座椅 + 空调联动）都要多 ECU 报文协商，时序与故障模式难以穷举。</p>
+<h2>架构与方法</h2><p>区域架构把整车按物理位置切成前左、前右、后左、后右等区域，每区一台区域控制器就近汇聚传感器与执行器，通过车载以太网骨干与中央计算 HPC 协同。计算上移、IO 下沉：区域控制器只做信号采集、驱动与本地快速环路，功能逻辑在中央平台以服务形式运行。</p>
+<div class="term">传感器/执行器 → 区域控制器（IO聚合·本地环路） → TSN以太网骨干 → 中央HPC（功能服务·OTA）</div>
+<h2>关键指标</h2><table><tr><th>维度</th><th>设计目标</th></tr><tr><td>ECU数量</td><td>100+ → 区域控制器+HPC 数台</td></tr><tr><td>线束</td><td>就近汇聚，长度与重量显著下降</td></tr><tr><td>OTA覆盖</td><td>中央平台统一升级，服务粒度</td></tr><tr><td>功能新增</td><td>软件服务部署，不新增硬件盒子</td></tr></table>
+<h2>结论</h2><div class="card"><p>区域架构不是追热点，而是复杂度账算不过来之后的必然：把物理分散与逻辑集中解耦，整车才从交付即定型变成交付后持续进化。</p></div>
+<p><a class="back" href="../notes.html">← 返回技术笔记</a></p>
+<footer>© Xiaosheng · xiaosheng.is-a.dev · 架构思考与工程实践笔记</footer></div></body></html>
