@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相关性在危机时会自己长大：分散的账要按压力期算 · 技术笔记 · 小升 Xiaosheng</title><style>
+:root{--bg:#070b16;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.11);--text:#eef1f8;--muted:#9aa7bf;--accent:#38bdf8;--accent2:#a78bfa;--green:#34d399}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);line-height:1.85;background:radial-gradient(1000px 520px at 12% -10%,#173a6e 0,transparent 60%),radial-gradient(900px 520px at 92% -5%,#37256b 0,transparent 55%),var(--bg)}
+.wrap{max-width:880px;margin:0 auto;padding:56px 24px}nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}nav a{padding:7px 18px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.92rem;text-decoration:none}nav a.on{color:#fff;background:linear-gradient(90deg,#0284c7,#7c3aed)}
+h1{font-size:2.35rem;line-height:1.25;margin-bottom:6px}h2{margin:42px 0 12px}h2::before{content:"▸ ";color:var(--accent)}p,li{color:var(--muted)}strong{color:var(--text)}.subtitle{color:var(--accent);letter-spacing:.04em}
+.abstract,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:20px 0}.abstract{border-left:4px solid var(--accent)}
+figure{margin:24px 0;background:rgba(10,15,30,.72);border:1px solid var(--line);border-radius:16px;padding:18px}figure svg{width:100%;height:auto;display:block}figcaption{color:var(--muted);font-size:.9rem;text-align:center;margin-top:10px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:16px 0;min-width:520px}th,td{border:1px solid var(--line);padding:10px 14px;text-align:left}th{color:var(--accent);background:rgba(56,189,248,.07)}td{color:var(--muted)}
+.formula{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-family:ui-monospace,Menlo,Consolas,monospace;color:#a5f3c8;overflow-x:auto;white-space:nowrap}.back{color:var(--accent);text-decoration:none}footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}.refs li{margin:8px 0}
+</style></head>
+<body><div class="wrap"><nav><a href="../index.html">首页</a><a href="../projects.html">项目</a><a href="../architecture.html">架构</a><a href="../notes.html" class="on">技术笔记</a><a href="https://github.com/kiyoubin" target="_blank" rel="noopener">GitHub</a></nav>
+<p><a class="back" href="../notes.html">← 返回技术笔记</a></p>
+<h1>相关性在危机时会自己长大：分散的账要按压力期算</h1>
+<p style="color:var(--muted);font-size:.9rem;margin:6px 0 28px">2026-12-31 · 技术笔记</p><p class="subtitle">量化 · 组合分散、压力期相关性与仓位</p>
+<div class="abstract"><strong>摘要　</strong>分散投资最容易被高估的地方，是用平静期的相关性去算危机期的组合波动。等权、等波动的简化模型里，单票年化波动 20%、持有 10 只：两两相关性 0.2 时组合波动约 10.6%，相关性升到 0.7 时变成约 17.1%，分散收益大半消失；把持仓从 10 只加到 30 只，在相关性 0.7 下也只把波动从 17.1% 压到 16.9%。结论很朴素：真正决定组合风险下限的是共同因子那一项，加票数救不了相关性，仓位和止损要按压力期相关性来定。</div>
+<h2>问题定义</h2><p>组合方差由两部分组成：个股自身的特异风险，和所有持仓共享的共同风险。持仓越多，特异风险被平均得越薄；但共同风险那一项不随票数消失，它由平均相关性决定。麻烦在于相关性不是常数：大量实证研究发现，市场大跌时股票间相关性显著上升，Ang 与 Chen（2002）指出下行相关性系统性高于上行，Longin 与 Solnik（2001）也发现极端下跌时相关性明显增强。也就是说，分散最被需要的那一刻，恰好是它最不顶用的时刻。</p>
+<div class="formula">σ_p = σ · √[ ρ + (1−ρ)/N ]　　等权、等波动、两两相关性同为 ρ 的简化模型</div>
+<h2>方法</h2><p>简化计算（研究示意）：单票年化波动 σ 取 20%，持仓数 N 取 10 与 30 两档，平均两两相关性 ρ 取 0.2（平静期）、0.5（紧张期）、0.7（危机期）三档，代入上式得到组合波动。这个模型故意把所有股票看成同质，真实组合里波动与相关性各不相同、还有行业与风格因子结构，但量级结论不依赖这些细节：ρ 那一项是地板，(1−ρ)/N 那一项才是加票能压的部分。</p>
+<figure><svg viewBox="0 0 760 400" role="img" aria-label="相关性与组合波动"><rect width="760" height="400" rx="14" fill="#0a0f1e"/><text x="380" y="34" fill="#eef1f8" font-size="19" text-anchor="middle">简化计算：组合年化波动（单票 20%，等权）</text><line x1="78" y1="330" x2="700" y2="330" stroke="#64748b"/><line x1="78" y1="330" x2="78" y2="62" stroke="#64748b"/><text x="390" y="372" fill="#9aa7bf" text-anchor="middle">ρ=0.2（10只）　　　ρ=0.5（10只）　　　ρ=0.7（10只）　　　ρ=0.7（30只）</text><rect x="120" y="188" width="56" height="142" fill="#34d399"/><rect x="280" y="131" width="56" height="199" fill="#38bdf8"/><rect x="440" y="101" width="56" height="229" fill="#f472b6"/><rect x="600" y="104" width="56" height="226" fill="#a78bfa"/><text x="148" y="178" fill="#dbeafe" font-size="15" text-anchor="middle">10.6%</text><text x="308" y="121" fill="#dbeafe" font-size="15" text-anchor="middle">14.8%</text><text x="468" y="91" fill="#dbeafe" font-size="15" text-anchor="middle">17.1%</text><text x="628" y="94" fill="#dbeafe" font-size="15" text-anchor="middle">16.9%</text></svg><figcaption>图 1　相关性从 0.2 升到 0.7，组合波动几乎回到单票水平；加票数几乎无济于事。</figcaption></figure>
+<h2>结果</h2>
+<div class="table-wrap"><table><tr><th>持仓数 N</th><th>ρ = 0.2</th><th>ρ = 0.5</th><th>ρ = 0.7</th></tr>
+<tr><td>10 只</td><td>10.58%</td><td>14.83%</td><td>17.09%</td></tr>
+<tr><td>30 只</td><td>9.52%</td><td>14.38%</td><td>16.85%</td></tr></table></div>
+<p>两点观察。第一，相关性的影响远大于票数：ρ 从 0.2 到 0.7 让 10 只组合的波动抬高约六成，而 N 从 10 到 30 在危机期只换来 0.24 个百分点。第二，分散收益的上限由 ρ 决定：N 趋于无穷时组合波动趋于 σ√ρ，ρ=0.7 时是 16.7%，再多票也压不下去。所以回测里用全样本平均相关性估出的组合波动，会系统性低估压力期的真实风险，仓位若按这个数放大，危机期回撤就会超出预算。</p>
+<h2>结论</h2><p>分散的账要分两本算：平静期看票数与权重，压力期看共同因子暴露。实操上至少做三件事：用压力期（或下行条件）相关性做组合风险预算；对行业、风格这类共同因子设暴露上限，而不是只数持仓只数；仓位与止损按压力期波动留余量。分散仍然有用，但它防的是个股自己的意外，不是整个市场一起跌的那一天。</p>
+<h2>参考文献</h2><ul class="refs">
+<li>Markowitz, H. (1952). Portfolio Selection. <em>The Journal of Finance</em>, 7(1), 77–91.</li>
+<li>Longin, F., &amp; Solnik, B. (2001). Extreme Correlation of International Equity Markets. <em>The Journal of Finance</em>, 56(2), 649–676.</li>
+<li>Ang, A., &amp; Chen, J. (2002). Asymmetric Correlations of Equity Portfolios. <em>Journal of Financial Economics</em>, 63(3), 443–494.</li>
+</ul>
+<footer>技术笔记 · 每天一篇 · 展示口径，简化模型为研究示意，不构成投资建议</footer>
+</div></body></html>
