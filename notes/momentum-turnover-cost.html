@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动量信号的换手账：收益要先扣掉自己制造的交易 · 技术笔记 · 小升 Xiaosheng</title><style>
+:root{--bg:#070b16;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.11);--text:#eef1f8;--muted:#9aa7bf;--accent:#38bdf8;--accent2:#a78bfa;--green:#34d399}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);line-height:1.85;background:radial-gradient(1000px 520px at 12% -10%,#173a6e 0,transparent 60%),radial-gradient(900px 520px at 92% -5%,#37256b 0,transparent 55%),var(--bg)}
+.wrap{max-width:880px;margin:0 auto;padding:56px 24px}nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}nav a{padding:7px 18px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.92rem;text-decoration:none}nav a.on{color:#fff;background:linear-gradient(90deg,#0284c7,#7c3aed)}
+h1{font-size:2.35rem;line-height:1.25;margin-bottom:6px}h2{margin:42px 0 12px}h2::before{content:"▸ ";color:var(--accent)}p,li{color:var(--muted)}strong{color:var(--text)}.subtitle{color:var(--accent);letter-spacing:.04em}
+.abstract,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:20px 0}.abstract{border-left:4px solid var(--accent)}
+figure{margin:24px 0;background:rgba(10,15,30,.72);border:1px solid var(--line);border-radius:16px;padding:18px}figure svg{width:100%;height:auto;display:block}figcaption{color:var(--muted);font-size:.9rem;text-align:center;margin-top:10px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:16px 0;min-width:520px}th,td{border:1px solid var(--line);padding:10px 14px;text-align:left}th{color:var(--accent);background:rgba(56,189,248,.07)}td{color:var(--muted)}
+.formula{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-family:ui-monospace,Menlo,Consolas,monospace;color:#a5f3c8;overflow-x:auto;white-space:nowrap}.back{color:var(--accent);text-decoration:none}footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}.refs li{margin:8px 0}
+</style></head>
+<body><div class="wrap"><nav><a href="../index.html">首页</a><a href="../projects.html">项目</a><a href="../architecture.html">架构</a><a href="../notes.html" class="on">技术笔记</a><a href="https://github.com/kiyoubin" target="_blank" rel="noopener">GitHub</a></nav>
+<p><a class="back" href="../notes.html">← 返回技术笔记</a></p>
+<h1>动量信号的换手账：收益要先扣掉自己制造的交易</h1>
+<p style="color:var(--muted);font-size:.9rem;margin:6px 0 28px">2027-01-02 · 技术笔记</p><p class="subtitle">量化 · 动量、换手率与交易成本</p>
+<div class="abstract"><strong>摘要　</strong>动量类信号的毛超额收益常常好看，真正决定净收益的是它自己制造的换手。简化计算：月度调仓、单边换手 60%、单边综合成本 0.15%（佣金、滑点与卖出印花税的粗略合计）时，年交易额约为净值的 14.4 倍，年成本拖累约 2.16%；单边换手升到 80%，拖累约 2.88%。若毛超额只有 6%，换手从 20% 涨到 80%，净超额就从约 5.28% 掉到约 3.12%。所以评估动量策略时，换手不是附注，而是和收益同等重要的主指标。</div>
+<h2>问题定义</h2><p>动量信号按过去一段时间的涨幅排序，排名变化越快，持仓名单换得越勤。每一次「卖旧买新」都要付佣金、承受滑点，卖出还要付印花税。信号回测若只报毛收益，等于把策略自己制造的交易当成免费。换手账的换算很直接：年成本拖累约等于年交易额倍数乘以单边成本率。</p>
+<div class="formula">年成本拖累 ≈ 月单边换手 × 2（买卖两边）× 12（月）× 单边成本率</div>
+<h2>方法</h2><p>简化计算（研究示意）：月度调仓，月单边换手取 20%、40%、60%、80% 四档，单边综合成本取 0.15%，毛超额收益假设为年化 6%。真实成本随市值、流动性和下单方式变化，小盘股滑点可能数倍于此；这里只看量级——换手每抬高一档，净收益就被成本吃掉一截，且这部分拖累几乎不随市场涨跌而消失。</p>
+<figure><svg viewBox="0 0 760 400" role="img" aria-label="月单边换手与年成本拖累"><rect width="760" height="400" rx="14" fill="#0a0f1e"/><text x="380" y="34" fill="#eef1f8" font-size="19" text-anchor="middle">简化计算：月单边换手对应的年成本拖累（单边成本 0.15%）</text><line x1="78" y1="330" x2="700" y2="330" stroke="#64748b"/><line x1="78" y1="330" x2="78" y2="62" stroke="#64748b"/><text x="390" y="372" fill="#9aa7bf" text-anchor="middle">换手 20%　　　　换手 40%　　　　换手 60%　　　　换手 80%</text><rect x="120" y="263" width="56" height="67" fill="#34d399"/><rect x="280" y="196" width="56" height="134" fill="#38bdf8"/><rect x="440" y="129" width="56" height="201" fill="#f472b6"/><rect x="600" y="62" width="56" height="268" fill="#a78bfa"/><text x="148" y="253" fill="#dbeafe" font-size="15" text-anchor="middle">0.72%</text><text x="308" y="186" fill="#dbeafe" font-size="15" text-anchor="middle">1.44%</text><text x="468" y="119" fill="#dbeafe" font-size="15" text-anchor="middle">2.16%</text><text x="628" y="52" fill="#dbeafe" font-size="15" text-anchor="middle">2.88%</text></svg><figcaption>图 1　换手翻倍，成本拖累也近似翻倍；它先于收益被扣除。</figcaption></figure>
+<h2>结果</h2>
+<div class="table-wrap"><table><tr><th>月单边换手</th><th>年交易额（×净值）</th><th>年成本拖累</th><th>毛超额 6% 时的净超额</th></tr>
+<tr><td>20%</td><td>4.8</td><td>0.72%</td><td>5.28%</td></tr>
+<tr><td>40%</td><td>9.6</td><td>1.44%</td><td>4.56%</td></tr>
+<tr><td>60%</td><td>14.4</td><td>2.16%</td><td>3.84%</td></tr>
+<tr><td>80%</td><td>19.2</td><td>2.88%</td><td>3.12%</td></tr></table></div>
+<p>常见的降换手手段——信号平滑、持仓缓冲带（排名掉出更宽的区间才卖）、降低调仓频率——本质都是在用一点信号新鲜度换成本节约。判断它们值不值，不能只看毛收益掉了多少，要看净收益和换手一起算的账。</p>
+<h2>结论</h2><p>动量策略的评估顺序应该是：先算换手账，再谈收益。毛超额相同的情况下，换手低的那条更可能在真实交易里活下来；回测报告里若没有换手与成本假设，收益数字只能当上限看。</p>
+<h2>参考文献</h2><ul class="refs">
+<li>Jegadeesh, N., &amp; Titman, S. (1993). Returns to Buying Winners and Selling Losers. <em>Journal of Finance</em>, 48(1), 65–91.</li>
+<li>Novy-Marx, R., &amp; Velikov, M. (2016). A Taxonomy of Anomalies and Their Trading Costs. <em>Review of Financial Studies</em>, 29(1), 104–147.</li>
+<li>Frazzini, A., Israel, R., &amp; Moskowitz, T. J. (2018). Trading Costs. Working paper, AQR Capital Management.</li></ul>
+<footer>研究笔记 · 展示口径，简化计算不构成投资建议</footer></div></body></html>
